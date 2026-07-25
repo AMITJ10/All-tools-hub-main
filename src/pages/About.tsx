@@ -2,7 +2,7 @@
 
 import { Helmet } from "react-helmet-async"; // ← Added
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users, Target, Rocket, ShieldCheck, Heart } from 'lucide-react';
+import { Users, Rocket, ShieldCheck, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import oneCalcLogo from '@/assets/onecalc-logo.png';
 
@@ -39,9 +39,29 @@ const About = () => {
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               Welcome to CalculatorApps, your all-in-one destination for fast, reliable, and completely free online calculation tools. 
               Our project was born from a simple idea: that everyone deserves access to high-quality, easy-to-use tools 
-              without intrusive ads or hidden fees.
+              without an account, subscription, or hidden fees.
             </p>
           </div>
+
+          <section className="rounded-xl border border-border/60 bg-background-secondary/30 p-6">
+            <h2 className="text-3xl font-bold mb-4">Who Runs CalculatorApps</h2>
+            <p className="text-muted-foreground leading-relaxed text-lg">
+              CalculatorApps is an independent project built and maintained by
+              Amit Jadhav. Amit develops the calculator interfaces, reviews the
+              formulas and examples, and handles corrections sent through the
+              contact page. You can verify the project history and published
+              code on{" "}
+              <a
+                className="text-primary hover:underline"
+                href="https://github.com/AMITJ10/All-tools-hub-main"
+                target="_blank"
+                rel="noreferrer"
+              >
+                the public GitHub repository
+              </a>
+              .
+            </p>
+          </section>
 
           <section>
             <h2 className="text-3xl font-bold mb-4">Our Mission: Clarity in a Complex World</h2>
@@ -62,7 +82,8 @@ const About = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground">
-                    Our calculators use verified formulas and reliable data sources to ensure accurate results every time.
+                    Calculator logic is checked against documented formulas and
+                    worked examples, with limitations explained on each page.
                   </p>
                 </CardContent>
               </Card>

@@ -52,7 +52,10 @@ const checkedFiles = [
   "functions/_middleware.js",
   "public/robots.txt",
   "public/sitemap.xml",
+  "scripts/prerender.mjs",
   "src/App.tsx",
+  "src/entry-server.tsx",
+  "src/main.tsx",
   "src/pages/BmiPage.tsx",
   "src/pages/CurrencyConverterPage.tsx",
   "src/pages/LoanEmiPage.tsx",
@@ -118,21 +121,33 @@ const redirects = read("public/_redirects")
   .map((line) => line.trim())
   .filter((line) => line && !line.startsWith("#"));
 
-const fallbackIndex = redirects.findIndex((line) => line === "/* /index.html 200");
-if (fallbackIndex === -1) {
-  fail("public/_redirects is missing the SPA fallback: /* /index.html 200");
+if (redirects.includes("/* /index.html 200")) {
+  fail(
+    "public/_redirects must not rewrite canonical routes to the empty SPA shell; production routes are prerendered.",
+  );
 }
 
 for (const [from, to] of requiredRedirects.entries()) {
   const expected = `${from} ${to} 301`;
-  const index = redirects.indexOf(expected);
-  if (index === -1) {
+  if (!redirects.includes(expected)) {
     fail(`public/_redirects is missing legacy redirect: ${expected}`);
-    continue;
   }
-  if (fallbackIndex !== -1 && index > fallbackIndex) {
-    fail(`public/_redirects has ${expected} after the SPA fallback.`);
-  }
+}
+
+const packageJson = JSON.parse(read("package.json"));
+const buildScript = packageJson.scripts?.build || "";
+if (!buildScript.includes("build:ssr") || !buildScript.includes("prerender")) {
+  fail("package.json build must generate SSR output and prerender canonical routes.");
+}
+
+const entryServer = read("src/entry-server.tsx");
+if (!entryServer.includes("renderToString") || !entryServer.includes("StaticRouter")) {
+  fail("src/entry-server.tsx must render route content on the server.");
+}
+
+const clientEntry = read("src/main.tsx");
+if (!clientEntry.includes("hydrateRoot")) {
+  fail("src/main.tsx must hydrate prerendered route content.");
 }
 
 if (process.exitCode) {

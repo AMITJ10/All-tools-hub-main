@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -22,7 +22,6 @@ const currencies = [
   { code: 'SGD', name: 'Singapore Dollar', symbol: 'S$' },
   { code: 'HKD', name: 'Hong Kong Dollar', symbol: 'HK$' },
   { code: 'MXN', name: 'Mexican Peso', symbol: '$' },
-  { code: 'RUB', name: 'Russian Ruble', symbol: '₽' },
   { code: 'ZAR', name: 'South African Rand', symbol: 'R' },
   { code: 'SEK', name: 'Swedish Krona', symbol: 'kr' },
   { code: 'NOK', name: 'Norwegian Krone', symbol: 'kr' },
@@ -34,21 +33,12 @@ const currencies = [
   { code: 'MYR', name: 'Malaysian Ringgit', symbol: 'RM' },
   { code: 'IDR', name: 'Indonesian Rupiah', symbol: 'Rp' },
   { code: 'PHP', name: 'Philippine Peso', symbol: '₱' },
-  { code: 'VND', name: 'Vietnamese Dong', symbol: '₫' },
-  { code: 'AED', name: 'UAE Dirham', symbol: 'د.إ' },
-  { code: 'SAR', name: 'Saudi Riyal', symbol: '﷼' },
-  { code: 'EGP', name: 'Egyptian Pound', symbol: '£' },
   { code: 'ILS', name: 'Israeli Shekel', symbol: '₪' },
   { code: 'CZK', name: 'Czech Koruna', symbol: 'Kč' },
   { code: 'HUF', name: 'Hungarian Forint', symbol: 'Ft' },
   { code: 'RON', name: 'Romanian Leu', symbol: 'lei' },
   { code: 'BGN', name: 'Bulgarian Lev', symbol: 'лв' },
-  { code: 'HRK', name: 'Croatian Kuna', symbol: 'kn' },
   { code: 'ISK', name: 'Icelandic Krona', symbol: 'kr' },
-  { code: 'PKR', name: 'Pakistani Rupee', symbol: '₨' },
-  { code: 'LKR', name: 'Sri Lankan Rupee', symbol: '₨' },
-  { code: 'BDT', name: 'Bangladeshi Taka', symbol: '৳' },
-  { code: 'NPR', name: 'Nepalese Rupee', symbol: '₨' },
 ];
 
 export const CurrencyConverter = () => {
@@ -58,13 +48,13 @@ export const CurrencyConverter = () => {
   const [exchangeRate, setExchangeRate] = useState<number | null>(null);
   const [convertedAmount, setConvertedAmount] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
-  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [rateDate, setRateDate] = useState<string | null>(null);
   const { toast } = useToast();
 
-  const fetchExchangeRate = async () => {
+  const fetchExchangeRate = useCallback(async () => {
     if (fromCurrency === toCurrency) {
       setExchangeRate(1);
-      setConvertedAmount(parseFloat(amount) || 0);
+      setRateDate(new Date().toISOString().slice(0, 10));
       return;
     }
 
@@ -80,27 +70,29 @@ export const CurrencyConverter = () => {
 
       const data = await response.json();
       const rate = data.rates[toCurrency];
+      if (typeof rate !== "number") {
+        throw new Error("The selected currency pair is unavailable");
+      }
       
       setExchangeRate(rate);
-      setConvertedAmount((parseFloat(amount) || 0) * rate);
-      setLastUpdated(new Date());
+      setRateDate(data.date);
       
       // Cache the rate
       localStorage.setItem(`rate_${fromCurrency}_${toCurrency}`, JSON.stringify({
         rate,
+        date: data.date,
         timestamp: Date.now()
       }));
     } catch (error) {
       // Try to use cached rate
       const cached = localStorage.getItem(`rate_${fromCurrency}_${toCurrency}`);
       if (cached) {
-        const { rate, timestamp } = JSON.parse(cached);
+        const { rate, date, timestamp } = JSON.parse(cached);
         const hoursSinceCache = (Date.now() - timestamp) / (1000 * 60 * 60);
         
         if (hoursSinceCache < 24) {
           setExchangeRate(rate);
-          setConvertedAmount((parseFloat(amount) || 0) * rate);
-          setLastUpdated(new Date(timestamp));
+          setRateDate(date || new Date(timestamp).toISOString().slice(0, 10));
           toast({
             title: "Using cached rate",
             description: "Live rates unavailable, using cached data",
@@ -123,11 +115,11 @@ export const CurrencyConverter = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [fromCurrency, toCurrency, toast]);
 
   useEffect(() => {
     fetchExchangeRate();
-  }, [fromCurrency, toCurrency]);
+  }, [fetchExchangeRate]);
 
   useEffect(() => {
     if (exchangeRate !== null) {
@@ -231,9 +223,9 @@ export const CurrencyConverter = () => {
             <div className="text-sm text-muted-foreground mt-1">
               1 {fromCurrency} = {exchangeRate?.toFixed(6)} {toCurrency}
             </div>
-            {lastUpdated && (
+            {rateDate && (
               <div className="text-xs text-muted-foreground mt-1">
-                Last updated: {lastUpdated.toLocaleTimeString()}
+                Reference date: {rateDate}
               </div>
             )}
           </div>
@@ -263,7 +255,7 @@ export const CurrencyConverter = () => {
 
       {/* Exchange Rate Info */}
       <div className="text-xs text-muted-foreground text-center">
-        Exchange rates provided by European Central Bank (ECB)
+        Informational reference rates sourced from European Central Bank data
       </div>
     </div>
   );

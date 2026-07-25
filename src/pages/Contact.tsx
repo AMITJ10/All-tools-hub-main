@@ -35,6 +35,15 @@ const Contact = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!formData.category) {
+      toast({
+        title: 'Choose an inquiry category',
+        description: 'Select the category that best matches your message.',
+        variant: 'destructive'
+      });
+      return;
+    }
+
     const subject = encodeURIComponent(
       `[${formData.category}] ${formData.subject}`
     );
@@ -44,16 +53,9 @@ const Contact = () => {
     window.location.href = `mailto:calculatoraiask@gmail.com?subject=${subject}&body=${body}`;
 
     toast({
-      title: 'Message Sent!',
+      title: 'Email draft opened',
       description:
-        'Thank you for contacting us. We appreciate your feedback and will get back to you as soon as possible.'
-    });
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      category: '',
-      message: ''
+        'Review the pre-filled message in your email app and press Send to complete your request.'
     });
   };
 
@@ -146,7 +148,11 @@ const Contact = () => {
                             handleInputChange('category', value)
                           }
                         >
-                          <SelectTrigger className="border-input-border">
+                          <SelectTrigger
+                            id="category"
+                            className="border-input-border"
+                            aria-required="true"
+                          >
                             <SelectValue placeholder="Select a category" />
                           </SelectTrigger>
                           <SelectContent>
@@ -199,7 +205,7 @@ const Contact = () => {
                       className="w-full gradient-primary text-primary-foreground font-semibold py-3"
                     >
                       <MessageSquare className="w-4 h-4 mr-2" />
-                      Send Message
+                      Open Email Draft
                     </Button>
                   </form>
                 </CardContent>
@@ -216,9 +222,10 @@ const Contact = () => {
                 </CardHeader>
                 <CardContent className="space-y-4 text-muted-foreground">
                   <p className="text-sm">
-                    We are a small team dedicated to providing the best possible
-                    experience. We read every message and aim to respond within
-                    24–48 business hours.
+                    CalculatorApps is independently maintained. Messages are
+                    reviewed for bug reports, formula corrections, accessibility
+                    issues, and useful tool suggestions. A reply is normally sent
+                    within two business days when a response is needed.
                   </p>
                   <p className="text-sm">
                     Form submissions open your email app with your message pre-filled,
@@ -247,7 +254,7 @@ const Contact = () => {
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Bug Reports</span>
                     <span className="font-semibold text-foreground">
-                      ~ 12 hours
+                      1–2 business days
                     </span>
                   </div>
                   <div className="flex justify-between">
@@ -255,7 +262,7 @@ const Contact = () => {
                       Feature Requests
                     </span>
                     <span className="font-semibold text-foreground">
-                      ~ 24 hours
+                      2–5 business days
                     </span>
                   </div>
                   <div className="flex justify-between">
@@ -263,7 +270,7 @@ const Contact = () => {
                       General Questions
                     </span>
                     <span className="font-semibold text-foreground">
-                      ~ 48 hours
+                      1–2 business days
                     </span>
                   </div>
                 </CardContent>

@@ -34,6 +34,9 @@ export default function EditorialPolicy() {
           page explains how we build calculator logic, verify accuracy, and keep
           our content transparent for readers and advertisers.
         </p>
+        <p className="text-sm text-muted-foreground">
+          Published by Amit Jadhav · Last reviewed July 25, 2026
+        </p>
 
         <Card className="glass border-2">
           <CardHeader>
@@ -51,6 +54,31 @@ export default function EditorialPolicy() {
               We prioritize source-backed methods (for example, publicly known
               finance and health formulas) and improve pages based on user
               feedback from the <Link to="/contact" className="underline hover:text-primary">contact page</Link>.
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="glass border-2">
+          <CardHeader>
+            <CardTitle>Sources, authorship, and automation</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-muted-foreground">
+            <p>
+              Each health or finance page should link to a relevant primary
+              source where one is available, such as public-health guidance,
+              regulator information, or the provider of reference data. Source
+              links support the explanation; they do not turn an estimate into
+              professional advice.
+            </p>
+            <p>
+              Software and editorial updates may use automated or AI-assisted
+              drafting and code-review tools. Amit Jadhav remains responsible
+              for reviewing the published formulas, examples, limitations, and
+              corrections. Authorship and project history are described on the{" "}
+              <Link className="underline hover:text-primary" to="/about">
+                About page
+              </Link>
+              .
             </p>
           </CardContent>
         </Card>
@@ -83,6 +111,15 @@ export default function EditorialPolicy() {
             <p>
               Calculator outputs are informational only and should not replace
               licensed professional advice.
+            </p>
+            <p>
+              Readers can report a suspected formula error, outdated source, or
+              unclear explanation through the{" "}
+              <Link className="underline hover:text-primary" to="/contact">
+                contact page
+              </Link>
+              . Material corrections are reviewed before publication rather
+              than silently changing approved examples.
             </p>
           </CardContent>
         </Card>

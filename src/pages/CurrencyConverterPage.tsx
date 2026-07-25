@@ -10,12 +10,13 @@ import {
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function CurrencyConverterPage() {
   return (
     <main className="container mx-auto py-10 px-4 max-w-4xl">
       <Helmet>
-        <title>Free Currency Converter – Live Exchange Rates (2026)</title>
+        <title>Free Currency Converter – Current Reference Rates (2026)</title>
         <meta
           name="description"
           content="Convert currencies instantly with our free online Currency Converter. Updated exchange rates for USD, INR, EUR, GBP, and more, with detailed information and FAQs."
@@ -30,9 +31,11 @@ export default function CurrencyConverterPage() {
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-2">Currency Converter</h1>
           <p className="text-lg text-muted-foreground">
-            Get live exchange rates for hundreds of world currencies.
+            Compare supported currencies using current daily reference rates.
           </p>
         </div>
+
+        <ContentReviewNote reviewFocus="reference-rate behavior, provider fees, cached data, and conversion caveats" />
 
         <Card className="shadow-large p-6">
           <CurrencyConverter />
@@ -73,9 +76,9 @@ export default function CurrencyConverterPage() {
           <h2 className="text-2xl font-semibold">How Our Currency Converter Works</h2>
           <p>
             Our currency converter provides a simple and fast way to see the
-            latest exchange rates. We source our data from reliable financial
-            data providers like the European Central Bank (ECB), ensuring that
-            you get up-to-date information for your conversion needs. Whether
+            current reference rates. We source the figures from European Central
+            Bank data through the Frankfurter API. Rates are generally updated
+            on working days and are intended as informational benchmarks. Whether
             you&apos;re a traveler planning a trip, an online shopper buying from an
             international store, or a business managing international payments,
             this tool is designed to help you understand the precise value of
@@ -127,10 +130,9 @@ export default function CurrencyConverterPage() {
                 How often are the exchange rates updated?
               </AccordionTrigger>
               <AccordionContent>
-                The exchange rates are updated frequently throughout the day from
-                our data provider. The &quot;Last updated&quot; timestamp shows when the
-                current rate was fetched, giving you confidence in the data&apos;s
-                freshness.
+                The source normally publishes new reference rates on working
+                days. The displayed reference date identifies the rate period;
+                it is not a real-time tradable quote.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-2">

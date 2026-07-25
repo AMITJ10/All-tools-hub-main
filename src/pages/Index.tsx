@@ -1,6 +1,6 @@
 // src/pages/Index.tsx
 
-import { useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Calculator,
@@ -9,6 +9,7 @@ import {
   Scale,
   Hash,
   Percent,
+  Search,
   TrendingUp,
 } from "lucide-react";
 import {
@@ -20,6 +21,7 @@ import {
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { BasicCalculator } from "@/components/calculators/BasicCalculator";
 import { CurrencyConverter } from "@/components/calculators/CurrencyConverter";
 import { PercentageTipCalculator } from "@/components/calculators/PercentageTipCalculator";
@@ -27,7 +29,6 @@ import { LoanEMICalculator } from "@/components/calculators/LoanEMICalculator";
 import { BMICalculator } from "@/components/calculators/BMICalculator";
 import { UnitConverter } from "@/components/calculators/UnitConverter";
 import { SIPCalculator } from "@/components/calculators/SIPCalculator";
-import { Navigation } from "@/components/Navigation";
 import heroImage from "@/assets/hero-calculator.jpg";
 import oneCalcLogo from "@/assets/onecalc-logo.png";
 import { Helmet } from "react-helmet-async";
@@ -36,7 +37,7 @@ const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState("basic");
 
-  const calculators = [
+  const calculators = useMemo(() => [
     {
       id: "basic",
       title: "Basic Calculator",
@@ -149,7 +150,7 @@ const Index = () => {
         "Pairs well with personal budgeting before making investment decisions.",
       ],
     },
-  ] as const;
+  ] as const, []);
 
   const filteredCalculators = calculators.filter(
     (calc) =>
@@ -162,7 +163,7 @@ const Index = () => {
     if (hash && calculators.find((calc) => calc.id === hash)) {
       setActiveTab(hash);
     }
-  }, []);
+  }, [calculators]);
 
   const handleTabChange = (value: string) => {
     setActiveTab(value);
@@ -217,8 +218,6 @@ const Index = () => {
         </script>
       </Helmet>
 
-      <Navigation searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-
       {/* HERO SECTION */}
       <section className="relative py-20 px-4 overflow-hidden">
         <div className="absolute inset-0">
@@ -260,6 +259,20 @@ const Index = () => {
                 currencies, or quickly find tips and percentages – all in a
                 mobile-first experience designed to save you time.
               </p>
+              <div className="relative max-w-xl">
+                <Search
+                  className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <Input
+                  type="search"
+                  aria-label="Search calculators"
+                  placeholder="Search calculators..."
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  className="h-12 border-2 bg-background/90 pl-12 text-base shadow-soft"
+                />
+              </div>
               <div className="flex flex-wrap justify-center lg:justify-start gap-4">
                 <Button
                   onClick={() => handleTabChange("basic")}
@@ -310,7 +323,7 @@ const Index = () => {
                     Currency Converter
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Live exchange rates
+                    Daily reference exchange rates
                   </p>
                 </div>
               </Card>
@@ -353,6 +366,7 @@ const Index = () => {
 
       {/* MAIN CALCULATORS */}
       <main
+        id="calculators"
         className="container mx-auto px-4 py-8 max-w-7xl"
         data-calculator-section
       >

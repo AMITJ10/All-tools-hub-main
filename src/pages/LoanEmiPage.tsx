@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function LoanEmiPage() {
   return (
@@ -34,6 +35,8 @@ export default function LoanEmiPage() {
             Installment (EMI).
           </p>
         </div>
+
+        <ContentReviewNote reviewFocus="the EMI formula, amortization examples, rounding, and financial-risk disclaimers" />
 
         <Card className="shadow-large p-6">
           <LoanEMICalculator />

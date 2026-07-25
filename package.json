@@ -5,11 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run build:client && npm run build:ssr && npm run prerender",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview",
-    "check:indexing": "node scripts/check-indexing-config.mjs"
+    "check:indexing": "node scripts/check-indexing-config.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

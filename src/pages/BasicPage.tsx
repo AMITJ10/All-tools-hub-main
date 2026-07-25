@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function BasicPage() {
   return (
@@ -29,6 +30,8 @@ export default function BasicPage() {
             Your everyday tool for quick, easy, and accurate arithmetic calculations.
           </p>
         </div>
+
+        <ContentReviewNote reviewFocus="arithmetic behavior, worked examples, keyboard controls, and calculation limitations" />
 
         <Card className="shadow-large p-6">
           <BasicCalculator />

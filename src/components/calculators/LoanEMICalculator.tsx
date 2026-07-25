@@ -5,6 +5,7 @@ import { Label } from '@/components/ui/label';
 import { Card } from '@/components/ui/card';
 import { Copy, Calculator } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { calculateEmi } from '@/lib/calculations.mjs';
 
 export const LoanEMICalculator = () => {
   const [principal, setPrincipal] = useState('500000');
@@ -16,18 +17,11 @@ export const LoanEMICalculator = () => {
   const monthlyRate = (parseFloat(interestRate) || 0) / 100 / 12;
   const tenureMonths = (parseFloat(tenure) || 0) * 12;
 
-  // EMI calculation formula: EMI = P * r * (1 + r)^n / ((1 + r)^n - 1)
-  const calculateEMI = () => {
-    if (principalAmount === 0 || monthlyRate === 0 || tenureMonths === 0) {
-      return 0;
-    }
-    
-    const emi = (principalAmount * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) / 
-                (Math.pow(1 + monthlyRate, tenureMonths) - 1);
-    return emi;
-  };
-
-  const emi = calculateEMI();
+  const emi = calculateEmi(
+    principalAmount,
+    parseFloat(interestRate) || 0,
+    tenureMonths,
+  );
   const totalPayment = emi * tenureMonths;
   const totalInterest = totalPayment - principalAmount;
 
@@ -57,12 +51,12 @@ export const LoanEMICalculator = () => {
 
   const copyResult = async () => {
     const result = `Loan EMI Calculation:
-Principal: $${principalAmount.toLocaleString()}
+Principal: ₹${principalAmount.toLocaleString('en-IN')}
 Interest Rate: ${interestRate}% per annum
 Tenure: ${tenure} years
-Monthly EMI: $${emi.toFixed(2)}
-Total Payment: $${totalPayment.toFixed(2)}
-Total Interest: $${totalInterest.toFixed(2)}`;
+Monthly EMI: ₹${emi.toFixed(2)}
+Total Payment: ₹${totalPayment.toFixed(2)}
+Total Interest: ₹${totalInterest.toFixed(2)}`;
     
     try {
       await navigator.clipboard.writeText(result);
@@ -84,7 +78,7 @@ Total Interest: $${totalInterest.toFixed(2)}`;
       {/* Input Fields */}
       <div className="grid md:grid-cols-3 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="principal">Principal Amount ($)</Label>
+          <Label htmlFor="principal">Principal Amount (₹)</Label>
           <Input
             id="principal"
             type="number"
@@ -127,21 +121,21 @@ Total Interest: $${totalInterest.toFixed(2)}`;
           <div>
             <div className="text-sm text-muted-foreground mb-1">Monthly EMI</div>
             <div className="text-2xl font-bold text-foreground">
-              ${emi.toFixed(2)}
+              ₹{emi.toFixed(2)}
             </div>
           </div>
           
           <div>
             <div className="text-sm text-muted-foreground mb-1">Total Interest</div>
             <div className="text-2xl font-bold text-accent-loan">
-              ${totalInterest.toFixed(2)}
+              ₹{totalInterest.toFixed(2)}
             </div>
           </div>
           
           <div>
             <div className="text-sm text-muted-foreground mb-1">Total Payment</div>
             <div className="text-2xl font-bold text-foreground">
-              ${totalPayment.toFixed(2)}
+              ₹{totalPayment.toFixed(2)}
             </div>
           </div>
         </div>
@@ -156,11 +150,11 @@ Total Interest: $${totalInterest.toFixed(2)}`;
         <div className="space-y-3">
           <div className="flex justify-between">
             <span className="text-muted-foreground">Principal Amount:</span>
-            <span className="font-medium">${principalAmount.toLocaleString()}</span>
+            <span className="font-medium">₹{principalAmount.toLocaleString('en-IN')}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Interest Component:</span>
-            <span className="font-medium text-accent-loan">${totalInterest.toFixed(2)}</span>
+            <span className="font-medium text-accent-loan">₹{totalInterest.toFixed(2)}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Interest Percentage:</span>
@@ -190,10 +184,10 @@ Total Interest: $${totalInterest.toFixed(2)}`;
                 {amortizationSchedule.map((row) => (
                   <tr key={row.month} className="border-b border-card-border/50">
                     <td className="py-2">{row.month}</td>
-                    <td className="text-right py-2">${row.emi.toFixed(2)}</td>
-                    <td className="text-right py-2">${row.principal.toFixed(2)}</td>
-                    <td className="text-right py-2">${row.interest.toFixed(2)}</td>
-                    <td className="text-right py-2">${row.balance.toFixed(2)}</td>
+                    <td className="text-right py-2">₹{row.emi.toFixed(2)}</td>
+                    <td className="text-right py-2">₹{row.principal.toFixed(2)}</td>
+                    <td className="text-right py-2">₹{row.interest.toFixed(2)}</td>
+                    <td className="text-right py-2">₹{row.balance.toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -224,10 +218,10 @@ Total Interest: $${totalInterest.toFixed(2)}`;
             <li>n = Total number of months (Years × 12)</li>
           </ul>
           <p className="mt-3">
-            <strong>Example:</strong> $500,000 loan at 8.5% for 20 years<br/>
+            <strong>Example:</strong> ₹5,00,000 loan at 8.5% for 20 years<br/>
             Monthly rate = 8.5 ÷ 12 ÷ 100 = 0.00708<br/>
             Months = 20 × 12 = 240<br/>
-            EMI = $4,393.44
+            EMI = ₹4,339.12
           </p>
         </div>
       </details>

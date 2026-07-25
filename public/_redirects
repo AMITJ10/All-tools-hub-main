@@ -1,6 +1,7 @@
 # Cloudflare Pages / Netlify edge redirects.
-# Keep canonical/legacy redirects above the SPA fallback. Host/protocol redirects
-# must be configured in Cloudflare dashboard Redirect Rules or Vercel config.
+# Canonical routes are prerendered as route/index.html during the production
+# build. Host/protocol redirects must be configured in Cloudflare dashboard
+# Redirect Rules or Vercel config.
 /emi /loan-emi-calculator 301
 /sip /sip-calculator 301
 /currency /currency-converter 301
@@ -18,5 +19,3 @@
 /currency-converter-online /currency-converter 301
 /unit-converter-online /unit-converter 301
 /sip-calculator-online /sip-calculator 301
-
-/* /index.html 200

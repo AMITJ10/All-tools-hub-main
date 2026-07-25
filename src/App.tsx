@@ -4,8 +4,12 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+} from "react-router-dom";
 import Index from "./pages/Index";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
@@ -26,77 +30,85 @@ import BmiPage from "./pages/BmiPage";
 import UnitConverterPage from "./pages/UnitConverterPage";
 import SipCalculatorPage from "./pages/SipCalculatorPage";
 import { SiteFooter } from "./components/SiteFooter";
+import { SiteHeader } from "./components/SiteHeader";
+import { ConsentBanner } from "./components/ConsentBanner";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+export const AppContent = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <div className="min-h-screen flex flex-col">
-          <div className="flex-1">
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/editorial-policy" element={<EditorialPolicy />} />
-              <Route path="/guides/loan-emi" element={<LoanEmiGuidePage />} />
-              <Route path="/guides/bmi" element={<BmiGuidePage />} />
-              <Route
-                path="/guides/currency-exchange"
-                element={<CurrencyExchangeGuidePage />}
-              />
+      <div className="min-h-screen flex flex-col">
+        <SiteHeader />
+        <div className="flex-1">
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/editorial-policy" element={<EditorialPolicy />} />
+            <Route path="/guides/loan-emi" element={<LoanEmiGuidePage />} />
+            <Route path="/guides/bmi" element={<BmiGuidePage />} />
+            <Route
+              path="/guides/currency-exchange"
+              element={<CurrencyExchangeGuidePage />}
+            />
 
-              {/* Calculator Routes */}
-              <Route path="/basic" element={<BasicPage />} />
-              <Route path="/percentage-tip" element={<PercentageTipPage />} />
-              <Route
-                path="/currency-converter"
-                element={<CurrencyConverterPage />}
-              />
-              <Route path="/loan-emi-calculator" element={<LoanEmiPage />} />
-              <Route path="/bmi-calculator" element={<BmiPage />} />
-              <Route path="/unit-converter" element={<UnitConverterPage />} />
-              <Route path="/sip-calculator" element={<SipCalculatorPage />} />
+            {/* Calculator Routes */}
+            <Route path="/basic" element={<BasicPage />} />
+            <Route path="/percentage-tip" element={<PercentageTipPage />} />
+            <Route
+              path="/currency-converter"
+              element={<CurrencyConverterPage />}
+            />
+            <Route path="/loan-emi-calculator" element={<LoanEmiPage />} />
+            <Route path="/bmi-calculator" element={<BmiPage />} />
+            <Route path="/unit-converter" element={<UnitConverterPage />} />
+            <Route path="/sip-calculator" element={<SipCalculatorPage />} />
 
-              {/* Legacy URL redirects to canonical routes */}
-              <Route path="/emi" element={<Navigate to="/loan-emi-calculator" replace />} />
-              <Route path="/sip" element={<Navigate to="/sip-calculator" replace />} />
-              <Route path="/currency" element={<Navigate to="/currency-converter" replace />} />
-              <Route
-                path="/loan-emi"
-                element={<Navigate to="/loan-emi-calculator" replace />}
-              />
-              <Route path="/bmi" element={<Navigate to="/bmi-calculator" replace />} />
-              <Route
-                path="/tip-calculator"
-                element={<Navigate to="/percentage-tip" replace />}
-              />
-              <Route path="/unit" element={<Navigate to="/unit-converter" replace />} />
-              <Route path="/gst" element={<Navigate to="/percentage-tip" replace />} />
-              <Route path="/calculator" element={<Navigate to="/" replace />} />
-              <Route path="/home" element={<Navigate to="/" replace />} />
-              <Route path="/loan-calculator" element={<Navigate to="/loan-emi-calculator" replace />} />
-              <Route path="/tip" element={<Navigate to="/percentage-tip" replace />} />
-              <Route path="/percentage-calculator" element={<Navigate to="/percentage-tip" replace />} />
-              <Route path="/bmi-calculator-online" element={<Navigate to="/bmi-calculator" replace />} />
-              <Route path="/currency-converter-online" element={<Navigate to="/currency-converter" replace />} />
-              <Route path="/unit-converter-online" element={<Navigate to="/unit-converter" replace />} />
-              <Route path="/sip-calculator-online" element={<Navigate to="/sip-calculator" replace />} />
+            {/* Legacy URL redirects to canonical routes */}
+            <Route path="/emi" element={<Navigate to="/loan-emi-calculator" replace />} />
+            <Route path="/sip" element={<Navigate to="/sip-calculator" replace />} />
+            <Route path="/currency" element={<Navigate to="/currency-converter" replace />} />
+            <Route
+              path="/loan-emi"
+              element={<Navigate to="/loan-emi-calculator" replace />}
+            />
+            <Route path="/bmi" element={<Navigate to="/bmi-calculator" replace />} />
+            <Route
+              path="/tip-calculator"
+              element={<Navigate to="/percentage-tip" replace />}
+            />
+            <Route path="/unit" element={<Navigate to="/unit-converter" replace />} />
+            <Route path="/gst" element={<Navigate to="/percentage-tip" replace />} />
+            <Route path="/calculator" element={<Navigate to="/" replace />} />
+            <Route path="/home" element={<Navigate to="/" replace />} />
+            <Route path="/loan-calculator" element={<Navigate to="/loan-emi-calculator" replace />} />
+            <Route path="/tip" element={<Navigate to="/percentage-tip" replace />} />
+            <Route path="/percentage-calculator" element={<Navigate to="/percentage-tip" replace />} />
+            <Route path="/bmi-calculator-online" element={<Navigate to="/bmi-calculator" replace />} />
+            <Route path="/currency-converter-online" element={<Navigate to="/currency-converter" replace />} />
+            <Route path="/unit-converter-online" element={<Navigate to="/unit-converter" replace />} />
+            <Route path="/sip-calculator-online" element={<Navigate to="/sip-calculator" replace />} />
 
-              {/* Catch-all */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </div>
-          <SiteFooter />
+            {/* Catch-all */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </div>
-      </BrowserRouter>
+        <SiteFooter />
+        <ConsentBanner />
+      </div>
     </TooltipProvider>
   </QueryClientProvider>
+);
+
+const App = () => (
+  <BrowserRouter>
+    <AppContent />
+  </BrowserRouter>
 );
 
 export default App;

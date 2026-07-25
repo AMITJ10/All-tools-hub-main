@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function UnitConverterPage() {
   return (
@@ -41,6 +42,8 @@ export default function UnitConverterPage() {
             instantly.
           </p>
         </div>
+
+        <ContentReviewNote reviewFocus="conversion factors, temperature formulas, precision, and practical unit examples" />
 
         <Card className="shadow-large p-6">
           <UnitConverter />
