@@ -111,8 +111,10 @@ const Privacy = () => {
                 </p>
                 <p>
                   For users in regions where consent is required (including EEA,
-                  UK, and Switzerland), users should provide legally required
-                  consent choices before personalized ad processing.
+                  UK, and Switzerland), advertising and analytics storage starts
+                  in a denied state. The on-site privacy controls let visitors
+                  accept or reject storage, and the preference is saved on that
+                  device in local storage.
                 </p>
               </CardContent>
             </Card>

@@ -6,6 +6,10 @@ import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Copy, Heart, Droplets } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import {
+  calculateBmi,
+  calculateMifflinStJeorBmr,
+} from '@/lib/calculations.mjs';
 
 export const BMICalculator = () => {
   const [height, setHeight] = useState('170');
@@ -35,9 +39,10 @@ export const BMICalculator = () => {
   const ageValue = parseInt(age) || 0;
 
   // BMI Calculation
-  const bmi = heightCm > 0 && weightKg > 0 ? weightKg / Math.pow(heightCm / 100, 2) : 0;
+  const bmi = calculateBmi(weightKg, heightCm);
 
   const getBMICategory = (bmi: number) => {
+    if (bmi <= 0) return { category: 'Enter valid height and weight', color: 'text-muted-foreground' };
     if (bmi < 18.5) return { category: 'Underweight', color: 'text-blue-600' };
     if (bmi < 25) return { category: 'Normal weight', color: 'text-green-600' };
     if (bmi < 30) return { category: 'Overweight', color: 'text-orange-600' };
@@ -48,14 +53,14 @@ export const BMICalculator = () => {
 
   // Daily Calorie Needs (Mifflin-St Jeor Equation)
   const calculateCalories = () => {
-    if (weightKg === 0 || heightCm === 0 || ageValue === 0) return 0;
+    if (weightKg <= 0 || heightCm <= 0 || ageValue < 20) return 0;
 
-    let bmr;
-    if (gender === 'male') {
-      bmr = 88.362 + (13.397 * weightKg) + (4.799 * heightCm) - (5.677 * ageValue);
-    } else {
-      bmr = 447.593 + (9.247 * weightKg) + (3.098 * heightCm) - (4.330 * ageValue);
-    }
+    const bmr = calculateMifflinStJeorBmr(
+      weightKg,
+      heightCm,
+      ageValue,
+      gender,
+    );
 
     const activityMultipliers = {
       sedentary: 1.2,
@@ -71,13 +76,13 @@ export const BMICalculator = () => {
   const dailyCalories = calculateCalories();
 
   // Water Intake Recommendation (simple rule: 30-35ml per kg)
-  const waterIntake = weightKg * 35; // ml per day
+  const waterIntake = weightKg > 0 ? weightKg * 35 : 0; // ml per day
   const waterIntakeLiters = waterIntake / 1000;
 
   // Ideal Weight Range (BMI 18.5-24.9)
   const heightM = heightCm / 100;
-  const minIdealWeight = 18.5 * heightM * heightM;
-  const maxIdealWeight = 24.9 * heightM * heightM;
+  const minIdealWeight = heightM > 0 ? 18.5 * heightM * heightM : 0;
+  const maxIdealWeight = heightM > 0 ? 24.9 * heightM * heightM : 0;
 
   const copyResults = async () => {
     const result = `Health Calculator Results:
@@ -153,6 +158,8 @@ Ideal Weight Range: ${minIdealWeight.toFixed(1)}-${maxIdealWeight.toFixed(1)}kg`
           <Input
             id="age"
             type="number"
+            min="20"
+            max="120"
             value={age}
             onChange={(e) => setAge(e.target.value)}
             placeholder="Your age"
@@ -277,8 +284,8 @@ Ideal Weight Range: ${minIdealWeight.toFixed(1)}-${maxIdealWeight.toFixed(1)}kg`
             <p><strong>BMI Formula:</strong> Weight (kg) ÷ Height² (m²)</p>
             <p><strong>Daily Calories (Mifflin-St Jeor):</strong></p>
             <ul className="list-disc list-inside space-y-1">
-              <li>Men: 88.362 + (13.397 × weight) + (4.799 × height) - (5.677 × age)</li>
-              <li>Women: 447.593 + (9.247 × weight) + (3.098 × height) - (4.330 × age)</li>
+              <li>Men: (10 × weight) + (6.25 × height) − (5 × age) + 5</li>
+              <li>Women: (10 × weight) + (6.25 × height) − (5 × age) − 161</li>
               <li>Then multiplied by activity factor (1.2-1.9)</li>
             </ul>
             <p><strong>Water Intake:</strong> Simple rule of 30-35ml per kg body weight</p>

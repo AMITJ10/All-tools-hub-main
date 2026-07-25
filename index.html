@@ -24,11 +24,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://calculatorapps.net/" />
   <meta property="og:site_name" content="CalculatorApps" />
+  <meta property="og:image" content="https://calculatorapps.net/og-image.png" />
+  <meta property="og:image:alt" content="CalculatorApps free online calculator tools" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="All-In-One Calculator — Convert, Compute, Plan" />
   <meta name="twitter:description" content="Free calculator hub with currency converter, loan EMI, BMI, unit conversions & more." />
+  <meta name="twitter:image" content="https://calculatorapps.net/og-image.png" />
 
   <!-- PWA Meta Tags -->
   <meta name="theme-color" content="#2563eb" />
@@ -40,14 +43,25 @@
   <!-- Preconnect to external domains for performance -->
   <link rel="preconnect" href="https://api.frankfurter.app" />
 
-  <!-- Google AdSense (Auto ads) - This is correct -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4776566266377633" crossorigin="anonymous"></script>
-
-  <!-- Google Analytics (GA4) - Consolidated Script -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KC3KKWST1N"></script>
+  <!-- Default Google consent state before analytics or advertising loads. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+  </script>
+
+  <!-- Google AdSense (Auto ads) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4776566266377633" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KC3KKWST1N"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-KC3KKWST1N', { anonymize_ip: true });
   </script>

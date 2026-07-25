@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function LoanEmiGuidePage() {
   return (
@@ -19,6 +20,7 @@ export default function LoanEmiGuidePage() {
           This guide explains what EMI is, how it is calculated, and how to use
           EMI insights to reduce borrowing cost over time.
         </p>
+        <ContentReviewNote reviewFocus="the reducing-balance EMI formula, amortization, prepayment scenarios, and borrower cautions" />
 
         <h2>EMI formula</h2>
         <p>
@@ -63,7 +65,26 @@ export default function LoanEmiGuidePage() {
 
         <h2>References</h2>
         <ul>
-          <li>Reserve Bank of India resources on retail lending.</li>
+          <li>
+            <a
+              href="https://www.rbi.org.in/CommonPerson/english/scripts/FAQs.aspx?Id=701"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Reserve Bank of India consumer guidance on home loans and EMIs
+            </a>
+            .
+          </li>
+          <li>
+            <a
+              href="https://www.rbi.org.in/scripts/FAQView.aspx?Id=170"
+              target="_blank"
+              rel="noreferrer"
+            >
+              RBI guidance on floating-rate EMI resets
+            </a>
+            .
+          </li>
           <li>Bank/NBFC amortization documentation and loan sanction terms.</li>
         </ul>
 

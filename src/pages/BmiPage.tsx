@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function BmiPage() {
   return (
@@ -20,7 +21,7 @@ export default function BmiPage() {
         </title>
         <meta
           name="description"
-          content="Use our free BMI Calculator to check your body mass index and health status based on height and weight. Works for adults and teens, with detailed explanations and FAQs."
+          content="Use our free adult BMI Calculator to estimate body mass index from height and weight. Includes screening categories, limitations, formulas, sources, and FAQs."
         />
         <link
           rel="canonical"
@@ -32,10 +33,12 @@ export default function BmiPage() {
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-2">BMI Calculator Online</h1>
           <p className="text-lg text-muted-foreground">
-            A free, instant tool to check your Body Mass Index (BMI) and understand
-            your health status.
+            A free adult screening tool to estimate Body Mass Index (BMI) and
+            understand the result in context.
           </p>
         </div>
+
+        <ContentReviewNote reviewFocus="the adult BMI formula, screening categories, limitations, and health disclaimers" />
 
         <Card className="shadow-large">
           <CardContent className="p-6">

@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function BmiGuidePage() {
   return (
@@ -19,10 +20,20 @@ export default function BmiGuidePage() {
           BMI (Body Mass Index) is a quick screening metric, not a complete
           diagnosis. It helps estimate weight status using height and weight.
         </p>
+        <ContentReviewNote reviewFocus="adult BMI calculation, screening categories, limitations, and clinical-use cautions" />
 
         <h2>BMI formula</h2>
         <p>
           BMI = weight (kg) / [height (m)]²
+        </p>
+
+        <h2>Worked example</h2>
+        <p>
+          An adult who weighs 72 kg and is 1.75 m tall has a BMI of
+          72 ÷ (1.75 × 1.75), or about 23.5. That falls within the standard
+          healthy-weight screening range for adults. The category does not
+          describe muscle mass, fat distribution, fitness, or an individual
+          diagnosis.
         </p>
 
         <h2>WHO adult categories</h2>
@@ -46,6 +57,15 @@ export default function BmiGuidePage() {
           <li>BMI does not directly measure body fat distribution.</li>
         </ul>
 
+        <h2>Adults, children, and pregnancy need different interpretation</h2>
+        <p>
+          The fixed ranges on this page are intended for adults. Children and
+          teenagers require age- and sex-specific BMI percentiles, while
+          pregnancy changes body weight in ways that make standard adult BMI
+          interpretation inappropriate. Ask a qualified health professional
+          when the result may influence treatment, diet, or exercise decisions.
+        </p>
+
         <h2>Use BMI with additional indicators</h2>
         <ol>
           <li>Waist circumference and waist-to-height ratio.</li>
@@ -62,8 +82,26 @@ export default function BmiGuidePage() {
 
         <h2>References</h2>
         <ul>
-          <li>World Health Organization: BMI classification for adults.</li>
-          <li>CDC guidance on adult BMI interpretation.</li>
+          <li>
+            <a
+              href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              CDC adult BMI categories and screening guidance
+            </a>
+            .
+          </li>
+          <li>
+            <a
+              href="https://www.cdc.gov/bmi/faq/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              CDC BMI interpretation FAQ
+            </a>
+            .
+          </li>
         </ul>
 
         <p>

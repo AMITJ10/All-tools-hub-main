@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -6,6 +6,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TrendingUp, PiggyBank, Target, Calculator } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import {
+  calculateRequiredSip,
+  calculateSipFutureValue,
+} from '@/lib/calculations.mjs';
 
 export const SIPCalculator = () => {
   const [monthlyInvestment, setMonthlyInvestment] = useState('10000');
@@ -20,12 +24,19 @@ export const SIPCalculator = () => {
   });
   const { toast } = useToast();
 
-  const calculateSIP = () => {
+  const calculateSIP = useCallback(() => {
     const P = parseFloat(monthlyInvestment);
-    const r = parseFloat(expectedReturn) / 100 / 12;
+    const annualRate = parseFloat(expectedReturn);
     const n = parseFloat(timePeriod) * 12;
 
-    if (P <= 0 || r < 0 || n <= 0) {
+    if (
+      !Number.isFinite(P) ||
+      !Number.isFinite(annualRate) ||
+      !Number.isFinite(n) ||
+      P <= 0 ||
+      annualRate < 0 ||
+      n <= 0
+    ) {
       toast({
         title: "Invalid Input",
         description: "Please enter valid positive numbers",
@@ -34,7 +45,11 @@ export const SIPCalculator = () => {
       return;
     }
 
-    const maturityAmount = P * (((1 + r) ** n - 1) / r) * (1 + r);
+    const maturityAmount = calculateSipFutureValue(
+      P,
+      annualRate,
+      n,
+    );
     const totalInvestment = P * n;
     const totalGains = maturityAmount - totalInvestment;
 
@@ -44,14 +59,21 @@ export const SIPCalculator = () => {
       totalGains,
       requiredSIP: 0
     });
-  };
+  }, [expectedReturn, monthlyInvestment, timePeriod, toast]);
 
   const calculateRequiredSIP = () => {
     const FV = parseFloat(targetAmount);
-    const r = parseFloat(expectedReturn) / 100 / 12;
+    const annualRate = parseFloat(expectedReturn);
     const n = parseFloat(timePeriod) * 12;
 
-    if (FV <= 0 || r < 0 || n <= 0) {
+    if (
+      !Number.isFinite(FV) ||
+      !Number.isFinite(annualRate) ||
+      !Number.isFinite(n) ||
+      FV <= 0 ||
+      annualRate < 0 ||
+      n <= 0
+    ) {
       toast({
         title: "Invalid Input",
         description: "Please enter valid positive numbers",
@@ -60,7 +82,11 @@ export const SIPCalculator = () => {
       return;
     }
 
-    const requiredSIP = FV * r / (((1 + r) ** n - 1) * (1 + r));
+    const requiredSIP = calculateRequiredSip(
+      FV,
+      annualRate,
+      n,
+    );
 
     setResults(prev => ({
       ...prev,
@@ -70,7 +96,7 @@ export const SIPCalculator = () => {
 
   useEffect(() => {
     calculateSIP();
-  }, [monthlyInvestment, expectedReturn, timePeriod]);
+  }, [calculateSIP]);
 
   const formatNumber = (num: number) => {
     if (num >= 10000000) return `₹${(num / 10000000).toFixed(2)} Cr`;

@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function PercentageTipPage() {
   return (
@@ -29,7 +30,9 @@ export default function PercentageTipPage() {
                 Easily calculate tips, split bills, and solve a wide range of percentage problems in seconds.
             </p>
         </div>
-        
+
+        <ContentReviewNote reviewFocus="percentage formulas, bill splitting, discount examples, and regional tipping context" />
+
         <Card className="shadow-large p-6">
             <PercentageTipCalculator />
         </Card>

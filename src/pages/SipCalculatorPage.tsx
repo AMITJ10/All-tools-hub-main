@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function SipCalculatorPage() {
   return (
@@ -41,6 +42,8 @@ export default function SipCalculatorPage() {
             for your financial goals.
           </p>
         </div>
+
+        <ContentReviewNote reviewFocus="the SIP future-value formula, contribution timing, assumptions, and investment-risk disclaimers" />
 
         <Card className="shadow-large p-6">
           <SIPCalculator />
@@ -85,9 +88,9 @@ export default function SipCalculatorPage() {
             </li>
             <li>
               <strong>Expected Return Rate (%):</strong> Input the annual rate
-              of return you anticipate. Historical equity mutual fund returns
-              might be in the 12–15% range over the long term, but these are not
-              guaranteed. Use a conservative estimate.
+              of return you want to model. This is a planning assumption, not a
+              forecast or promise. Compare conservative, moderate, and optimistic
+              scenarios instead of relying on one percentage.
             </li>
             <li>
               <strong>Investment Period (Years):</strong> Specify the number of

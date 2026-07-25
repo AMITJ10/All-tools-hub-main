@@ -11,9 +11,9 @@ const ROUTE_META = {
       "Use CalculatorApps for free online calculators including currency converter, loan EMI calculator, BMI calculator, unit converter, SIP calculator, and percentage tools.",
   },
   "/currency-converter": {
-    title: "Free Currency Converter - Live Exchange Rates",
+    title: "Free Currency Converter - Current Reference Rates",
     description:
-      "Convert currencies instantly with the free CalculatorApps currency converter. Check USD, INR, EUR, GBP, and other exchange rates with clear conversion results.",
+      "Convert supported currencies with current daily reference rates. Compare USD, INR, EUR, GBP, and other currencies while accounting for provider fees and spreads.",
   },
   "/loan-emi-calculator": {
     title: "Loan EMI Calculator Online - Calculate Monthly Loan Payments",

@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { ContentReviewNote } from "@/components/ContentReviewNote";
 
 export default function CurrencyExchangeGuidePage() {
   return (
@@ -19,6 +20,7 @@ export default function CurrencyExchangeGuidePage() {
           This guide explains what exchange rates mean in practice and how to
           avoid unnecessary conversion costs.
         </p>
+        <ContentReviewNote reviewFocus="reference-rate timing, exchange spreads, provider fees, and international-payment examples" />
 
         <h2>Mid-market rate vs customer rate</h2>
         <p>
@@ -59,7 +61,17 @@ export default function CurrencyExchangeGuidePage() {
 
         <h2>References</h2>
         <ul>
-          <li>ECB and central bank publications on FX markets.</li>
+          <li>
+            <a
+              href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              European Central Bank euro foreign-exchange reference rates
+            </a>
+            . The ECB normally publishes these on working days and describes
+            them as informational reference rates.
+          </li>
           <li>Card network disclosures and provider fee schedules.</li>
         </ul>
 
