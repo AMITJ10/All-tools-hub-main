@@ -49,13 +49,16 @@ const fail = (message) => {
 
 const checkedFiles = [
   "public/_redirects",
+  "public/_headers",
   "functions/_middleware.js",
   "public/robots.txt",
+  "public/service-worker.js",
   "public/sitemap.xml",
   "scripts/prerender.mjs",
   "src/App.tsx",
   "src/entry-server.tsx",
   "src/main.tsx",
+  "src/pages/Index.tsx",
   "src/pages/BmiPage.tsx",
   "src/pages/CurrencyConverterPage.tsx",
   "src/pages/LoanEmiPage.tsx",
@@ -87,6 +90,10 @@ for (const block of urlBlocks) {
 for (const url of locs) {
   if (!url.startsWith("https://calculatorapps.net")) {
     fail(`public/sitemap.xml includes a non-canonical URL: ${url}`);
+  }
+  const pathname = new URL(url).pathname;
+  if (pathname !== "/" && pathname.endsWith("/")) {
+    fail(`public/sitemap.xml must use the extensionless non-slash URL: ${url}`);
   }
 }
 
@@ -148,6 +155,52 @@ if (!entryServer.includes("renderToString") || !entryServer.includes("StaticRout
 const clientEntry = read("src/main.tsx");
 if (!clientEntry.includes("hydrateRoot")) {
   fail("src/main.tsx must hydrate prerendered route content.");
+}
+if (!clientEntry.includes("data-app-hydrated")) {
+  fail("src/main.tsx must expose the hydration-ready marker used by smoke tests.");
+}
+
+const prerender = read("scripts/prerender.mjs");
+if (!prerender.includes('`${pathname.slice(1)}.html`')) {
+  fail(
+    "scripts/prerender.mjs must emit flat route.html files for Cloudflare extensionless URLs.",
+  );
+}
+if (prerender.includes('path.join(outputDirectory, "index.html")')) {
+  fail(
+    "scripts/prerender.mjs must not emit route/index.html files that force trailing slashes.",
+  );
+}
+
+const serviceWorker = read("public/service-worker.js");
+if (/addEventListener\(\s*["']fetch["']/.test(serviceWorker)) {
+  fail(
+    "public/service-worker.js must not override Cloudflare Pages asset caching.",
+  );
+}
+if (!serviceWorker.includes("LEGACY_CACHE_PREFIXES")) {
+  fail("public/service-worker.js must remove caches created by older releases.");
+}
+
+const htmlTemplate = read("index.html");
+if (
+  !htmlTemplate.includes("/service-worker.js?v=2") ||
+  !htmlTemplate.includes("updateViaCache: 'none'")
+) {
+  fail("index.html must request the cache-cleanup service worker without HTTP caching.");
+}
+
+const headers = read("public/_headers");
+if (
+  !headers.includes("/service-worker.js") ||
+  !headers.includes("Cache-Control: no-cache, no-store, must-revalidate")
+) {
+  fail("public/_headers must prevent HTTP caching of the service-worker update.");
+}
+
+const homepage = read("src/pages/Index.tsx");
+if (/useful for Google|helps both users and search engines/i.test(homepage)) {
+  fail("src/pages/Index.tsx must use people-first rather than search-engine-directed copy.");
 }
 
 if (process.exitCode) {

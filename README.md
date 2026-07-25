@@ -12,9 +12,11 @@ therefore receive the page title, description, navigation, calculator controls,
 explanations, examples, FAQs, sources, and disclaimers without first having to
 execute JavaScript. React hydrates that HTML in the browser.
 
-The build reads canonical routes from `public/sitemap.xml` and fails when an
-expected route is missing or falls below this project's route-specific content
-quality floor.
+The build reads canonical routes from `public/sitemap.xml` and emits each
+non-home route as a flat HTML file. Cloudflare Pages therefore serves
+extensionless canonical URLs such as `/basic` directly, without adding a
+trailing slash. The build fails when an expected route is missing or falls
+below this project's route-specific content quality floor.
 
 ## Local commands
 
@@ -22,6 +24,7 @@ quality floor.
 npm ci
 npm run dev
 npm run lint
+npm run typecheck
 npm test
 npm run check:indexing
 npm run build
@@ -30,7 +33,8 @@ npm run preview
 
 The production output is written to `dist/`. Formula tests cover BMI,
 Mifflin-St Jeor BMR, loan EMI, SIP future value, required SIP, and zero-rate
-edge cases.
+edge cases. Browser smoke tests verify hydration, consent controls, calculator
+interaction, canonical routing, and mobile overflow.
 
 ## Deployment and review
 
