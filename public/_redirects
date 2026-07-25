@@ -1,7 +1,7 @@
 # Cloudflare Pages / Netlify edge redirects.
-# Canonical routes are prerendered as route/index.html during the production
-# build. Host/protocol redirects must be configured in Cloudflare dashboard
-# Redirect Rules or Vercel config.
+# Canonical routes are prerendered as flat route.html files so Cloudflare Pages
+# serves their extensionless URLs without adding a trailing slash.
+# Host/protocol redirects must be configured in Cloudflare dashboard rules.
 /emi /loan-emi-calculator 301
 /sip /sip-calculator 301
 /currency /currency-converter 301

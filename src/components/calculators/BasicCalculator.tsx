@@ -98,7 +98,10 @@ export const BasicCalculator = () => {
       {/* Display */}
       <Card className="p-4 bg-muted border-card-border">
         <div className="text-right">
-          <div className="text-3xl font-mono font-bold text-foreground break-all">
+          <div
+            className="text-3xl font-mono font-bold text-foreground break-all"
+            data-testid="basic-calculator-display"
+          >
             {display}
           </div>
           {operation && previousValue !== null && (

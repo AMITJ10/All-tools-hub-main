@@ -30,6 +30,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Type check
+        run: npm run typecheck
+
       - name: Test calculations
         run: npm test
 
@@ -38,3 +41,9 @@ jobs:
 
       - name: Build prerendered production site
         run: npm run build
+
+      - name: Install browser for smoke tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Test interactive production build
+        run: npm run test:e2e

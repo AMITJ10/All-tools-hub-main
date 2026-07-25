@@ -120,11 +120,11 @@ for (const canonicalUrl of canonicalUrls) {
     );
   }
   const document = buildDocument(pathname, rendered);
-  const relativeDirectory = pathname === "/" ? "" : pathname.slice(1);
-  const outputDirectory = path.join(distDirectory, relativeDirectory);
-  const outputPath = path.join(outputDirectory, "index.html");
+  const relativeFilePath =
+    pathname === "/" ? "index.html" : `${pathname.slice(1)}.html`;
+  const outputPath = path.join(distDirectory, relativeFilePath);
 
-  fs.mkdirSync(outputDirectory, { recursive: true });
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, document);
   console.log(`${pathname} -> ${wordCount} rendered words`);
 }

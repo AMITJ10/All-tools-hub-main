@@ -13,8 +13,18 @@ const application = (
   </React.StrictMode>
 );
 
+const markApplicationReady = () => {
+  root.setAttribute("data-app-hydrated", "true");
+};
+
 if (root.hasChildNodes()) {
-  hydrateRoot(root, application);
+  hydrateRoot(root, application, {
+    onRecoverableError: (error) => {
+      console.error("React recovered from a hydration error:", error);
+    },
+  });
 } else {
   createRoot(root).render(application);
 }
+
+requestAnimationFrame(markApplicationReady);

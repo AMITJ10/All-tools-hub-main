@@ -544,10 +544,11 @@ const Index = () => {
               </li>
             </ul>
 
-            <h3>Why these pages are useful for Google and users</h3>
+            <h3>Why use a dedicated calculator page?</h3>
             <p>
-              Every important calculator also has a dedicated page with its own
-              URL, meta description and long-form explanation. For example, the{" "}
+              Every important calculator has a focused page that combines the
+              interactive tool with its formula, a worked example, practical
+              guidance, and important limitations. For example, the{" "}
               <Link to="/sip-calculator" className="underline">
                 SIP calculator page
               </Link>{" "}
@@ -557,8 +558,8 @@ const Index = () => {
                 unit converter page
               </Link>{" "}
               walks through metric vs imperial units and real-world use cases.
-              This detailed content helps both users and search engines
-              understand the purpose of each tool.
+              These explanations help you understand the result instead of
+              treating the displayed number as a black box.
             </p>
 
             <h3>Mobile-first, privacy-friendly design</h3>
